@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAJRAH PLANNER — Small Steps, Consistent Worship, Better You.</title>
+  <meta name="description" content="Personal Islamic Digital Planner – 365 Days of Better Worship" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F0',
+            sage: '#A8B5A0',
+            'sage-dark': '#85967B',
+            pink: '#E8CFCB',
+            'pink-dark': '#D5B0AA',
+            brown: '#A68A75',
+            'brown-dark': '#8C705B',
+            ink: '#48443F',
+            'ink-soft': '#7A746E',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-cream: #FAF7F0;
+      --accent: #A8B5A0;
+      --accent-dark: #85967B;
+      --dusty-pink: #E8CFCB;
+      --soft-brown: #A68A75;
+      --card-bg: #FFFFFF;
+      --text-main: #48443F;
+      --text-muted: #7A746E;
+      --base-font: 15px;
+    }
+    [data-theme="pink"] { --accent: #D9A7A0; --accent-dark: #B9837B; }
+    [data-theme="brown"] { --accent: #A68A75; --accent-dark: #876B56; }
+    [data-font="small"] { --base-font: 13.5px; }
+    [data-font="normal"] { --base-font: 15px; }
+    [data-font="large"] { --base-font: 16.5px; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Poppins', sans-serif;
+      font-size: var(--base-font);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .font-serif-title { font-family: 'Playfair Display', serif; }
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.1;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(72, 68, 63, 0.05);
+      border: 1px solid rgba(166, 138, 117, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-soft {
+      background: #FDFBF7;
+      border-radius: 16px;
+      border: 1px solid rgba(166, 138, 117, 0.14);
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      padding: 0.6rem 1.1rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background-color: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent-dark);
+      border-radius: 12px;
+      padding: 0.55rem 1rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(168, 181, 160, 0.12); }
+    .input-field {
+      width: 100%;
+      background: #FAF7F0;
+      border: 1px solid rgba(166, 138, 117, 0.25);
+      border-radius: 12px;
+      padding: 0.6rem 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-field:focus {
+      border-color: var(--accent-dark);
+      background: #fff;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.58rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      width: 100%;
+      text-align: left;
+    }
+    .nav-item:hover { background: #FAF7F0; color: var(--text-main); }
+    .nav-item.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(168, 181, 160, 0.35);
+    }
+    .section-view { display: none; animation: fadeIn 0.28s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(166, 138, 117, 0.28); border-radius: 99px; }
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #F1ECE3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 84px;
+      right: 20px;
+      z-index: 9999;
+      background: #48443F;
+      color: #FAF7F0;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    @media (min-width: 1024px) { #toast { bottom: 24px; } }
+    /* Habit heatmap */
+    .heat-cell {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #EFE9DF;
+      transition: transform 0.15s;
+    }
+    .heat-cell.done { background: var(--accent); }
+    .heat-cell:hover { transform: scale(1.25); }
+    /* Tasbih button */
+    .tasbih-btn {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #EFE8DF);
+      border: 6px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(168, 181, 160, 0.35), inset 0 4px 10px rgba(255,255,255,0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease;
+    }
+    .tasbih-btn:active { transform: scale(0.95); }
+    /* Floral ornament */
+    .hero-ornament {
+      background-image: radial-gradient(circle at 92% 18%, rgba(232,207,203,0.45) 0%, transparent 45%),
+                        radial-gradient(circle at 8% 90%, rgba(168,181,160,0.28) 0%, transparent 45%);
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink">
+
+  <!-- MOBILE HEADER -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-brown/15 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--accent); color: #fff;">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a7 7 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </div>
+      <div>
+        <h1 class="font-serif-title font-bold text-base leading-tight tracking-wide">FAJRAH PLANNER</h1>
+        <p class="text-[10px] text-ink-soft leading-tight">Small Steps, Consistent Worship</p>
+      </div>
+    </div>
+    <button onclick="toggleDrawer(true)" class="p-2 rounded-xl bg-cream border border-brown/20 text-ink" aria-label="Buka Menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT DRAWER -->
+  <div id="drawerOverlay" onclick="toggleDrawer(false)" class="fixed inset-0 bg-ink/35 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+  <aside id="mobileDrawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[82vw] bg-white z-50 transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col shadow-2xl">
+    <div class="p-4 border-b border-brown/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white" style="background: var(--accent);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a7 7 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </div>
+        <span class="font-serif-title font-bold text-lg">FAJRAH</span>
+      </div>
+      <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg text-ink-soft hover:bg-cream">✕</button>
+    </div>
+    <div id="mobileNavList" class="p-3 overflow-y-auto flex-1 space-y-3"></div>
+  </aside>
+
+  <!-- APP SHELL -->
+  <div class="flex min-h-screen">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 bg-white border-r border-brown/15 sticky top-0 h-screen">
+      <div class="p-5 border-b border-brown/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white shadow-sm" style="background: var(--accent);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a7 7 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </div>
+          <div>
+            <h1 class="font-serif-title font-bold text-lg leading-none tracking-wide">FAJRAH</h1>
+            <p class="text-[11px] text-brown mt-1 tracking-wider uppercase">Islamic Planner</p>
+          </div>
+        </div>
+      </div>
+      <nav id="desktopNavList" class="p-3 overflow-y-auto flex-1 space-y-3"></nav>
+      <div class="p-4 border-t border-brown/10 text-[11px] text-ink-soft text-center">
+        365 Days of Better Worship
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 pb-28 lg:pb-12">
+
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="section-view active space-y-6">
+        <div class="card hero-ornament p-6 sm:p-7 relative overflow-hidden">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 relative z-10">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-brown font-medium mb-1">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+              <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-ink flex items-center gap-2 flex-wrap">
+                <span id="dashGreetingName">Sahabat Fajrah</span>
+                <button onclick="navigate('settings')" class="text-xs font-sans font-normal text-brown hover:underline ml-1" title="Edit nama">✎ edit</button>
+              </h2>
+              <p class="text-sm text-ink-soft mt-1 italic">"Small Steps, Consistent Worship, Better You."</p>
+              <div class="flex flex-wrap gap-3 mt-3 text-xs sm:text-sm">
+                <span class="px-3 py-1 rounded-full bg-cream border border-brown/20" id="dashGregorianDate">—</span>
+                <span class="px-3 py-1 rounded-full bg-pink/35 border border-pink-dark/30 text-ink" id="dashHijriDate">—</span>
+              </div>
+            </div>
+            <div class="text-left md:text-right bg-white/80 backdrop-blur-xs rounded-2xl p-4 border border-brown/15 min-w-[200px]">
+              <div class="text-3xl font-bold tracking-wider font-serif-title text-ink" id="liveClock">00:00:00</div>
+              <div class="text-xs text-ink-soft mt-1" id="dashCityLabel">Kota Agung, Lampung</div>
+              <div class="mt-2 pt-2 border-t border-brown/10 text-xs">
+                <span class="text-brown font-medium" id="nextPrayerName">Menuju Subuh</span>
+                <div class="font-semibold text-ink text-sm" id="nextPrayerCountdown">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prayer times strip -->
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5" id="dashPrayerStrip"></div>
+
+        <!-- Progress Rings Summary -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3" id="dashProgressCards"></div>
+
+        <!-- Daily Inspiration -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card p-5">
+            <span class="text-[11px] uppercase tracking-wider text-brown font-semibold">Ayat Al-Qur'an Pilihan</span>
+            <p class="font-arabic text-xl text-right mt-2 text-ink" id="dailyAyahAr"></p>
+            <p class="text-xs text-ink-soft mt-2 leading-relaxed" id="dailyAyahTr"></p>
+            <p class="text-[11px] font-medium text-brown mt-2" id="dailyAyahRef"></p>
+          </div>
+          <div class="card p-5">
+            <span class="text-[11px] uppercase tracking-wider text-brown font-semibold">Hadis Pilihan</span>
+            <p class="text-sm text-ink mt-3 leading-relaxed italic" id="dailyHadithText"></p>
+            <p class="text-[11px] font-medium text-brown mt-3" id="dailyHadithRef"></p>
+          </div>
+          <div class="card p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-brown font-semibold">Today's Reminder</span>
+              <p class="text-sm text-ink mt-2 leading-relaxed" id="dailyQuoteText"></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-brown/10 flex flex-wrap gap-2">
+              <button onclick="navigate('routine')" class="btn-outline text-xs py-1.5 px-3">Morning & Evening</button>
+              <button onclick="navigate('dzikr')" class="btn-primary text-xs py-1.5 px-3">Mulai Dzikir</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Activity Chart -->
+        <div class="card p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-serif-title font-semibold text-lg">Grafik Salat 7 Hari Terakhir</h3>
+              <p class="text-xs text-ink-soft">Dihitung otomatis dari data Prayer Tracker Anda</p>
+            </div>
+            <button onclick="navigate('stats')" class="text-xs text-brown hover:underline">Lihat Semua Statistik →</button>
+          </div>
+          <div id="dashWeeklyChart" class="h-44 flex items-end justify-between gap-2 pt-4 px-2"></div>
+        </div>
+      </section>
+
+      <!-- 2. DAILY PLANNER -->
+      <section id="sec-daily" class="section-view space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold">Daily Muslim Planner</h2>
+            <p class="text-xs text-ink-soft">Rencanakan hari dengan niat dan keteraturan.</p>
+          </div>
+          <input type="date" id="dailyDatePicker" class="input-field sm:w-48" onchange="loadDailyPlanner()" />
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="card p-5 space-y-4">
+            <h3 class="font-semibold text-base text-brown-dark">Top 3 Priorities</h3>
+            <div class="space-y-2.5" id="dailyPrioritiesBox"></div>
+            <div class="pt-3 border-t border-brown/10">
+              <h3 class="font-semibold text-base text-brown-dark mb-2">Today's Goals</h3>
+              <textarea id="dailyGoals" rows="2" class="input-field" placeholder="Apa tujuan utama ibadah & produktivitas hari ini?" onchange="saveDailyMeta()"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div>
+                <label class="text-xs text-ink-soft block mb-1">Mood Tracker</label>
+                <div class="flex gap-1.5 flex-wrap" id="moodSelector"></div>
+              </div>
+              <div>
+                <label class="text-xs text-ink-soft block mb-1">Energy Tracker</label>
+                <select id="energySelect" class="input-field text-sm" onchange="saveDailyMeta()">
+                  <option value="">Pilih energi...</option>
+                  <option value="Tinggi">⚡ Tinggi</option>
+                  <option value="Sedang">🌤️ Sedang</option>
+                  <option value="Rendah">🌙 Rendah</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-5 space-y-4">
+            <h3 class="font-semibold text-base text-brown-dark">Daily Schedule</h3>
+            <div class="flex gap-2">
+              <input type="time" id="schedTime" class="input-field w-28" />
+              <input type="text" id="schedText" class="input-field flex-1" placeholder="Kegiatan terjadwal..." />
+              <button onclick="addScheduleItem()" class="btn-primary">+</button>
+            </div>
+            <div id="dailyScheduleList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="card p-5 space-y-3">
+            <h3 class="font-semibold text-base text-brown-dark">To-Do List & Checklist</h3>
+            <div class="flex gap-2">
+              <input type="text" id="todoInput" class="input-field flex-1" placeholder="Tambah tugas harian..." />
+              <button onclick="addTodoItem()" class="btn-primary">Tambah</button>
+            </div>
+            <div id="dailyTodoList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+          </div>
+
+          <div class="card p-5 space-y-3">
+            <h3 class="font-semibold text-base text-brown-dark">Important Notes & Reflection</h3>
+            <textarea id="dailyNotes" rows="2" class="input-field" placeholder="Catatan penting hari ini..." onchange="saveDailyMeta()"></textarea>
+            <label class="text-xs text-ink-soft block">Daily Reflection</label>
+            <textarea id="dailyReflection" rows="2" class="input-field" placeholder="Refleksi singkat hari ini..." onchange="saveDailyMeta()"></textarea>
+            <label class="text-xs text-ink-soft block">Today's Achievement</label>
+            <input type="text" id="dailyAchievement" class="input-field" placeholder="Pencapaian yang patut disyukuri..." onchange="saveDailyMeta()" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRAYER TRACKER -->
+      <section id="sec-prayer" class="section-view space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold">Prayer Tracker</h2>
+            <p class="text-xs text-ink-soft">Lacak salat lima waktu setiap hari dengan konsisten.</p>
+          </div>
+          <input type="date" id="prayerDatePicker" class="input-field sm:w-48" onchange="renderPrayerTracker()" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card p-5 flex flex-col items-center justify-center text-center">
+            <div id="prayerCircularStat"></div>
+            <p class="text-xs text-ink-soft mt-2">Penyelesaian Salat Hari Ini</p>
+          </div>
+          <div class="card p-5 md:col-span-2">
+            <h3 class="font-semibold text-base mb-3">Grafik Konsistensi 7 Hari</h3>
+            <div id="prayerWeeklyBars" class="h-36 flex items-end justify-between gap-2 px-2"></div>
+          </div>
+        </div>
+
+        <div class="card p-5 space-y-3" id="prayerListContainer"></div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-base mb-3">Pengaturan Pengingat & Jadwal Salat</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="prayerTimesEditGrid"></div>
+          <button onclick="savePrayerTimesConfig()" class="btn-primary mt-4 text-sm">Simpan Jadwal Salat</button>
+        </div>
+      </section>
+
+      <!-- 4. QUR'AN TRACKER -->
+      <section id="sec-quran-tracker" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Qur'an Reading Tracker</h2>
+          <p class="text-xs text-ink-soft">Target khatam, progres halaman, dan catatan tadabbur.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card p-5 space-y-3">
+            <label class="text-xs font-medium text-brown">Target Membaca Harian</label>
+            <select id="qtTargetPreset" class="input-field" onchange="changeQuranTarget()">
+              <option value="1">1 Halaman / hari</option>
+              <option value="2">2 Halaman / hari</option>
+              <option value="5">5 Halaman / hari</option>
+              <option value="20">1 Juz (20 hal) / hari</option>
+              <option value="custom">Custom</option>
+            </select>
+            <input type="number" id="qtCustomTarget" class="input-field hidden" placeholder="Jumlah halaman/hari" onchange="changeQuranTarget()" />
+            <div class="pt-2">
+              <div class="flex justify-between text-xs mb-1"><span>Progres Khatam (604 hal)</span><span id="qtKhatamPct">0%</span></div>
+              <div class="progress-track"><div class="progress-fill" id="qtKhatamBar" style="width:0%"></div></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+              <div class="card-soft p-2"><div class="font-bold text-base" id="qtStat7">0</div><div class="text-[10px] text-ink-soft">7 Hari</div></div>
+              <div class="card-soft p-2"><div class="font-bold text-base" id="qtStat30">0</div><div class="text-[10px] text-ink-soft">30 Hari</div></div>
+              <div class="card-soft p-2"><div class="font-bold text-base" id="qtStat365">0</div><div class="text-[10px] text-ink-soft">365 Hari</div></div>
+            </div>
+          </div>
+
+          <div class="card p-5 md:col-span-2 space-y-3">
+            <h3 class="font-semibold text-base">Catat Bacaan Baru</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="qtSurah" class="input-field" placeholder="Nama Surah (mis: Al-Baqarah)" />
+              <input type="number" id="qtAyah" class="input-field" placeholder="Ayat terakhir" min="1" />
+              <input type="number" id="qtPages" class="input-field" placeholder="Jml halaman dibaca" min="1" />
+            </div>
+            <textarea id="qtTadabbur" rows="2" class="input-field" placeholder="Catatan tadabbur / hikmah yang didapat..."></textarea>
+            <button onclick="addQuranLog()" class="btn-primary text-sm">Simpan Bacaan</button>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-base mb-3">Riwayat Bacaan & Tadabbur</h3>
+          <div id="qtHistoryList" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+        </div>
+      </section>
+
+      <!-- 5. DIGITAL AL-QUR'AN -->
+      <section id="sec-digital-quran" class="section-view space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold">Digital Al-Qur'an</h2>
+            <p class="text-xs text-ink-soft">114 Surah, terjemahan Indonesia, dan audio murottal (via API publik).</p>
+          </div>
+          <div id="dqLastReadBadge" class="text-xs px-3 py-1.5 rounded-full bg-pink/40 text-ink cursor-pointer" onclick="openLastReadSurah()">
+            Belum ada Last Read
+          </div>
+        </div>
+
+        <div class="card p-4 flex flex-wrap items-center gap-3">
+          <input type="text" id="dqSearch" class="input-field flex-1 min-w-[180px]" placeholder="Cari nama surah..." oninput="filterSurahs()" />
+          <label class="text-xs flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="dqShowTrans" checked onchange="renderCurrentSurahAyahs()" class="accent-[#85967B]" />
+            Terjemahan
+          </label>
+          <div class="flex items-center gap-2 text-xs">
+            <span>Arab:</span>
+            <input type="range" id="dqFontSize" min="20" max="40" value="28" oninput="updateArabicFontSize()" class="w-24 accent-[#85967B]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="card p-3 max-h-[65vh] overflow-y-auto space-y-1.5" id="dqSurahList">
+            <div class="p-4 text-center text-sm text-ink-soft">Memuat daftar 114 surah...</div>
+          </div>
+          <div class="card p-4 sm:p-5 lg:col-span-2 max-h-[65vh] overflow-y-auto" id="dqAyahContainer">
+            <div class="text-center py-12 text-ink-soft">
+              <div class="text-3xl mb-2">📖</div>
+              <p class="text-sm">Pilih salah satu surah dari daftar untuk mulai membaca.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MEMORIZATION TRACKER -->
+      <section id="sec-memorization" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Qur'an Memorization Tracker</h2>
+          <p class="text-xs text-ink-soft">Kelola target hafalan, evaluasi harian, dan jadwal murajaah.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="card p-4 text-center"><div class="text-2xl font-bold" id="memTotalSurah">0</div><div class="text-xs text-ink-soft">Surah Ditarget</div></div>
+          <div class="card p-4 text-center"><div class="text-2xl font-bold" id="memTotalAyah">0</div><div class="text-xs text-ink-soft">Ayat Dihafal</div></div>
+          <div class="card p-4 text-center"><div class="text-2xl font-bold" id="memAvgPct">0%</div><div class="text-xs text-ink-soft">Rata-rata Progres</div></div>
+        </div>
+
+        <div class="card p-5 space-y-3">
+          <h3 class="font-semibold text-base">Tambah / Update Target Hafalan</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="memSurah" class="input-field" placeholder="Nama Surah" />
+            <input type="number" id="memNumber" class="input-field" placeholder="No. Surah (1-114)" min="1" max="114" />
+            <input type="number" id="memTarget" class="input-field" placeholder="Target Ayat" min="1" />
+            <input type="number" id="memDone" class="input-field" placeholder="Sudah Dihafal" min="0" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="memStatus" class="input-field">
+              <option>Belum dihafal</option>
+              <option>Sedang menghafal</option>
+              <option>Belum lancar</option>
+              <option>Cukup lancar</option>
+              <option>Sangat lancar</option>
+              <option>Perlu murajaah</option>
+            </select>
+            <input type="date" id="memStart" class="input-field" title="Tanggal Mulai" />
+            <input type="date" id="memMurajaah" class="input-field" title="Jadwal Murajaah Berikutnya" />
+          </div>
+          <input type="text" id="memNote" class="input-field" placeholder="Catatan evaluasi (bagian sulit / kesalahan yang diperbaiki)..." />
+          <button onclick="addMemorization()" class="btn-primary text-sm">Simpan Hafalan</button>
+        </div>
+
+        <div id="memList" class="space-y-3"></div>
+      </section>
+
+      <!-- 7. DAILY DZIKR & TASBIH -->
+      <section id="sec-dzikr" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Daily Dzikr & Digital Tasbih</h2>
+          <p class="text-xs text-ink-soft">Ketuk tombol tasbih atau pilih kategori dzikir harian.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Interactive Tasbih -->
+          <div class="card p-6 flex flex-col items-center justify-center text-center space-y-4">
+            <span class="text-xs uppercase tracking-widest text-brown font-semibold" id="tasbihActiveTitle">Subhanallah</span>
+            <p class="font-arabic text-2xl text-ink" id="tasbihActiveAr">سُبْحَانَ اللَّهِ</p>
+            <button onclick="incrementTasbih()" class="tasbih-btn" aria-label="Hitung Dzikir">
+              <span class="text-5xl font-bold font-serif-title text-ink" id="tasbihCount">0</span>
+              <span class="text-xs text-ink-soft mt-1">Target: <span id="tasbihTarget">33</span></span>
+            </button>
+            <div class="flex gap-2">
+              <button onclick="resetTasbih()" class="btn-outline text-xs py-1.5 px-4">Reset</button>
+              <button onclick="changeTasbihTarget()" class="btn-outline text-xs py-1.5 px-4">Ubah Target</button>
+            </div>
+            <p class="text-xs text-ink-soft">Total dzikir hari ini: <strong id="dzikrTodayTotal">0</strong></p>
+          </div>
+
+          <!-- Dzikr List -->
+          <div class="card p-5 lg:col-span-2 space-y-3">
+            <div class="flex flex-wrap gap-1.5" id="dzikrCategoryTabs"></div>
+            <div id="dzikrItemsList" class="space-y-3 max-h-[58vh] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. ISLAMIC ROUTINE -->
+      <section id="sec-routine" class="section-view space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold">Islamic Daily Routine</h2>
+            <p class="text-xs text-ink-soft">Rekomendasi rutinitas harian berdasarkan waktu salat.</p>
+          </div>
+          <div class="flex gap-1.5 flex-wrap">
+            <button onclick="filterRoutine('all')" class="btn-outline text-xs py-1 px-3">Semua</button>
+            <button onclick="filterRoutine('morning')" class="btn-outline text-xs py-1 px-3">Morning</button>
+            <button onclick="filterRoutine('evening')" class="btn-outline text-xs py-1 px-3">Evening</button>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-pink/30 border border-pink-dark/30 text-xs text-ink">
+          <strong>Catatan:</strong> Jadwal ini merupakan rekomendasi rutinitas ibadah untuk memudahkan konsistensi, bukan penetapan bahwa setiap bacaan wajib dilakukan pada waktu tersebut.
+        </div>
+        <div id="routineContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- 9. SUNNAH TRACKER -->
+      <section id="sec-sunnah" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Sunnah Tracker</h2>
+          <p class="text-xs text-ink-soft">Checklist amalan sunnah harian dan progres target mingguan.</p>
+        </div>
+        <div class="card p-5">
+          <div class="flex justify-between text-sm mb-2"><span>Progres Sunnah Hari Ini</span><strong id="sunnahTodayPct">0%</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="sunnahTodayBar" style="width:0%"></div></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="sunnahGrid"></div>
+      </section>
+
+      <!-- 10. HABIT TRACKER 365 -->
+      <section id="sec-habits" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Islamic Habit Tracker (365 Days)</h2>
+          <p class="text-xs text-ink-soft">Bangun kebiasaan baik secara bertahap dan jaga streak Anda.</p>
+        </div>
+        <div class="card p-4 flex gap-2">
+          <input type="text" id="habitInput" class="input-field flex-1" placeholder="Tambah kebiasaan baru (mis: Baca buku Islami 15 mnt)..." />
+          <button onclick="addHabit()" class="btn-primary">Tambah</button>
+        </div>
+        <div id="habitsContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- 11. SELF REFLECTION & MUHASABAH -->
+      <section id="sec-reflection" class="section-view space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold">Self Reflection & Muhasabah</h2>
+            <p class="text-xs text-ink-soft">Evaluasi diri sebelum beristirahat untuk hari esok yang lebih baik.</p>
+          </div>
+          <input type="date" id="reflDatePicker" class="input-field sm:w-48" onchange="loadReflection()" />
+        </div>
+        <div class="card p-5 sm:p-6 space-y-4" id="reflectionForm"></div>
+      </section>
+
+      <!-- 12. MONTHLY PLANNER -->
+      <section id="sec-monthly" class="section-view space-y-5">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold">Monthly Planner</h2>
+            <p class="text-xs text-ink-soft">Klik tanggal untuk menambah agenda, target, atau catatan penting.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeMonth(-1)" class="btn-outline py-1.5 px-3">‹</button>
+            <span id="monthlyTitle" class="font-semibold text-sm min-w-[120px] text-center"></span>
+            <button onclick="changeMonth(1)" class="btn-outline py-1.5 px-3">›</button>
+          </div>
+        </div>
+        <div class="card p-4">
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-brown mb-2">
+            <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+          </div>
+          <div id="monthlyGrid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+        <div class="card p-5 hidden" id="monthlyDayEditor">
+          <h3 class="font-semibold text-base mb-2">Catatan Tanggal <span id="monthlySelectedDateLabel"></span></h3>
+          <textarea id="monthlyDateNote" rows="3" class="input-field" placeholder="Jadwal kegiatan, target ibadah, atau evaluasi..."></textarea>
+          <button onclick="saveMonthlyDateNote()" class="btn-primary mt-3 text-sm">Simpan Catatan Tanggal</button>
+        </div>
+      </section>
+
+      <!-- 13. 365 DAYS GRATITUDE JOURNAL -->
+      <section id="sec-gratitude" class="section-view space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold">365 Days Gratitude Journal</h2>
+            <p class="text-xs text-ink-soft">Catat rasa syukur setiap hari selama setahun penuh.</p>
+          </div>
+          <div class="text-xs bg-white px-3 py-1.5 rounded-full border border-brown/20">
+            Hari ke-<strong id="gratDayNum">1</strong> / 365 • Terisi: <strong id="gratFilledCount">0</strong>
+          </div>
+        </div>
+        <div class="card p-4">
+          <div class="progress-track"><div class="progress-fill" id="gratProgressBar" style="width:0%"></div></div>
+        </div>
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-base">Jurnal Hari Ini</h3>
+            <input type="date" id="gratDatePicker" class="input-field w-44" onchange="loadGratitude()" />
+          </div>
+          <div class="space-y-2.5">
+            <input type="text" id="grat1" class="input-field" placeholder="1. Hal pertama yang saya syukuri hari ini..." />
+            <input type="text" id="grat2" class="input-field" placeholder="2. Hal kedua yang saya syukuri hari ini..." />
+            <input type="text" id="grat3" class="input-field" placeholder="3. Hal ketiga yang saya syukuri hari ini..." />
+          </div>
+          <textarea id="gratBlessing" rows="2" class="input-field" placeholder="Nikmat kecil yang terasa hari ini..."></textarea>
+          <textarea id="gratPrayer" rows="2" class="input-field" placeholder="Doa dan harapan..."></textarea>
+          <button onclick="saveGratitude()" class="btn-primary text-sm">Simpan Jurnal Syukur</button>
+        </div>
+      </section>
+
+      <!-- 14. ISLAMIC GOALS -->
+      <section id="sec-goals" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Islamic Goals</h2>
+          <p class="text-xs text-ink-soft">Tetapkan target ibadah, hafalan, ilmu, dan pengembangan diri.</p>
+        </div>
+        <div class="card p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="goalTitle" class="input-field" placeholder="Nama target..." />
+            <select id="goalCat" class="input-field">
+              <option>Ibadah</option><option>Hafalan</option><option>Khatam</option>
+              <option>Belajar Agama</option><option>Bahasa Arab</option><option>Buku Islami</option>
+              <option>Amal Kebaikan</option><option>Pengembangan Diri</option>
+            </select>
+            <input type="date" id="goalDeadline" class="input-field" />
+          </div>
+          <input type="text" id="goalDesc" class="input-field" placeholder="Deskripsi / catatan evaluasi..." />
+          <button onclick="addGoal()" class="btn-primary text-sm">Tambah Target</button>
+        </div>
+        <div id="goalsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 15. SPECIAL ISLAMIC DAYS -->
+      <section id="sec-special-days" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Special Islamic Days Tracker</h2>
+          <p class="text-xs text-ink-soft">Daftar hari-hari istimewa Islam (tanggal Hijriah/Masehi dapat disesuaikan).</p>
+        </div>
+        <div id="specialDaysList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 16. STUDY & MEMORIZATION SCHEDULE -->
+      <section id="sec-study" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Study & Memorization Schedule</h2>
+          <p class="text-xs text-ink-soft">Atur jadwal belajar ilmu syar'i, tahsin, bahasa Arab, dan materi umum.</p>
+        </div>
+        <div class="card p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <select id="studyCat" class="input-field">
+              <option>Al-Qur'an</option><option>Tahsin</option><option>Tahfiz</option><option>Murajaah</option>
+              <option>Bahasa Arab</option><option>Tajwid</option><option>Fikih</option><option>Akidah</option>
+              <option>Hadis</option><option>Sekolah/Kuliah</option>
+            </select>
+            <input type="text" id="studyTopic" class="input-field" placeholder="Materi / topik..." />
+            <input type="text" id="studyDuration" class="input-field" placeholder="Durasi (mis: 30 mnt)" />
+            <button onclick="addStudyItem()" class="btn-primary">Tambah</button>
+          </div>
+        </div>
+        <div id="studyList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- 17. NOTES & PERSONAL JOURNAL -->
+      <section id="sec-notes" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Notes & Personal Journal</h2>
+          <p class="text-xs text-ink-soft">Simpan catatan kajian, ayat, hadis, ide, dan inspirasi.</p>
+        </div>
+        <div class="card p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="noteTitle" class="input-field sm:col-span-2" placeholder="Judul catatan..." />
+            <select id="noteCat" class="input-field">
+              <option>Catatan Harian</option><option>Kajian</option><option>Ayat</option>
+              <option>Hadis</option><option>Ilmu Baru</option><option>Ide</option><option>To-do</option>
+            </select>
+          </div>
+          <textarea id="noteContent" rows="3" class="input-field" placeholder="Tulis catatan Anda di sini..."></textarea>
+          <button onclick="addNote()" class="btn-primary text-sm">Simpan Catatan</button>
+        </div>
+        <input type="text" id="noteSearch" class="input-field" placeholder="🔍 Cari catatan..." oninput="renderNotes()" />
+        <div id="notesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 18. STATISTICS & PROGRESS REPORT -->
+      <section id="sec-stats" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Statistics & Progress Report</h2>
+          <p class="text-xs text-ink-soft">Seluruh angka dihitung secara real-time dari data yang Anda isi.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="statsSummaryGrid"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="card p-5">
+            <h3 class="font-semibold text-base mb-4">Ringkasan Persentase Aktivitas</h3>
+            <div id="statsBarsContainer" class="space-y-4"></div>
+          </div>
+          <div class="card p-5 flex flex-col items-center justify-center">
+            <h3 class="font-semibold text-base mb-3">Konsistensi Salat Keseluruhan</h3>
+            <div id="statsOverallPrayerRing"></div>
+            <p class="text-xs text-ink-soft mt-3 text-center">Dihitung dari total salat yang sudah Anda tandai.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 19. SETTINGS & DATA -->
+      <section id="sec-settings" class="section-view space-y-5">
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold">Settings & Data</h2>
+          <p class="text-xs text-ink-soft">Pengaturan profil, tampilan, dan pencadangan data LocalStorage.</p>
+        </div>
+        <div class="card p-5 space-y-4">
+          <h3 class="font-semibold text-base">Profil Pengguna</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-ink-soft block mb-1">Nama Pengguna</label>
+              <input type="text" id="setUserName" class="input-field" placeholder="Nama Anda" />
+            </div>
+            <div>
+              <label class="text-xs text-ink-soft block mb-1">Kota / Lokasi</label>
+              <input type="text" id="setUserCity" class="input-field" placeholder="Kota Agung, Lampung" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-ink-soft block mb-1">Warna Aksen Tema</label>
+              <select id="setTheme" class="input-field">
+                <option value="sage">Soft Sage (Default)</option>
+                <option value="pink">Dusty Pink</option>
+                <option value="brown">Soft Brown</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-ink-soft block mb-1">Ukuran Tulisan</label>
+              <select id="setFontSize" class="input-field">
+                <option value="small">Kecil</option>
+                <option value="normal">Normal</option>
+                <option value="large">Besar</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="saveSettings()" class="btn-primary text-sm">Simpan Pengaturan</button>
+        </div>
+
+        <div class="card p-5 space-y-4">
+          <h3 class="font-semibold text-base">Manajemen Data & Backup</h3>
+          <div class="p-3 rounded-xl bg-cream border border-brown/20 text-xs text-ink-soft leading-relaxed">
+            <strong>Penting:</strong> Semua data Anda disimpan secara lokal menggunakan <strong>LocalStorage</strong> pada browser dan perangkat ini. Lakukan <strong>Export JSON</strong> secara berkala untuk backup atau memindahkan data ke perangkat lain.
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="exportData()" class="btn-primary text-sm">⬇ Export Data (JSON)</button>
+            <label class="btn-outline text-sm cursor-pointer">
+              ⬆ Import Data (JSON)
+              <input type="file" accept=".json" class="hidden" onchange="importData(event)" />
+            </label>
+            <button onclick="openResetModal()" class="px-4 py-2 rounded-xl border border-red-300 text-red-600 text-sm hover:bg-red-50">🗑 Reset Semua Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-brown/15 px-2 py-2 flex items-center justify-around">
+    <button onclick="navigate('dashboard')" class="flex flex-col items-center gap-0.5 text-[11px] text-ink-soft px-2 py-1" data-bnav="dashboard">
+      <span>🏠</span><span>Home</span>
+    </button>
+    <button onclick="navigate('prayer')" class="flex flex-col items-center gap-0.5 text-[11px] text-ink-soft px-2 py-1" data-bnav="prayer">
+      <span>🕌</span><span>Salat</span>
+    </button>
+    <button onclick="navigate('digital-quran')" class="flex flex-col items-center gap-0.5 text-[11px] text-ink-soft px-2 py-1" data-bnav="digital-quran">
+      <span>📖</span><span>Qur'an</span>
+    </button>
+    <button onclick="navigate('dzikr')" class="flex flex-col items-center gap-0.5 text-[11px] text-ink-soft px-2 py-1" data-bnav="dzikr">
+      <span>📿</span><span>Dzikir</span>
+    </button>
+    <button onclick="toggleDrawer(true)" class="flex flex-col items-center gap-0.5 text-[11px] text-ink-soft px-2 py-1">
+      <span>☰</span><span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div id="resetModal" class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="card p-6 max-w-sm w-full text-center space-y-4">
+      <div class="text-3xl">⚠️</div>
+      <h3 class="font-serif-title font-bold text-lg">Reset Semua Data?</h3>
+      <p class="text-xs text-ink-soft">Tindakan ini akan menghapus seluruh catatan, tracker, dan pengaturan yang tersimpan di browser ini.</p>
+      <div class="flex gap-2 justify-center">
+        <button onclick="closeResetModal()" class="btn-outline text-sm">Batal</button>
+        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-red-500 text-white text-sm">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast">Tersimpan otomatis</div>
+
+  <script>
+    /* =========================================
+       FAJRAH PLANNER — CORE STATE & STORAGE
+    ========================================= */
+    const STORAGE_KEY = 'fajrah_planner_data_v1';
+
+    const NAV_GROUPS = [
+      { label: 'Utama', items: [
+        { id: 'dashboard', icon: '🌙', name: 'Dashboard' },
+        { id: 'daily', icon: '📝', name: 'Daily Planner' },
+        { id: 'monthly', icon: '📅', name: 'Monthly Planner' },
+      ]},
+      { label: 'Ibadah & Al-Qur\'an', items: [
+        { id: 'prayer', icon: '🕌', name: 'Prayer Tracker' },
+        { id: 'quran-tracker', icon: '📊', name: 'Qur\'an Tracker' },
+        { id: 'digital-quran', icon: '📖', name: 'Digital Qur\'an' },
+        { id: 'memorization', icon: '🧠', name: 'Memorization' },
+        { id: 'dzikr', icon: '📿', name: 'Daily Dzikr' },
+        { id: 'routine', icon: '🕰️', name: 'Islamic Routine' },
+        { id: 'sunnah', icon: '✨', name: 'Sunnah Tracker' },
+      ]},
+      { label: 'Refleksi & Growth', items: [
+        { id: 'habits', icon: '🔥', name: 'Habit Tracker' },
+        { id: 'reflection', icon: '💭', name: 'Self Reflection' },
+        { id: 'gratitude', icon: '🌸', name: 'Gratitude Journal' },
+        { id: 'goals', icon: '🎯', name: 'Islamic Goals' },
+        { id: 'special-days', icon: '⭐', name: 'Special Days' },
+      ]},
+      { label: 'Belajar & Lainnya', items: [
+        { id: 'study', icon: '📚', name: 'Study Schedule' },
+        { id: 'notes', icon: '🗒️', name: 'Notes & Journal' },
+        { id: 'stats', icon: '📈', name: 'Statistics' },
+        { id: 'settings', icon: '⚙️', name: 'Settings' },
+      ]},
+    ];
+
+    const PRAYERS = ['Subuh', 'Zuhur', 'Asar', 'Magrib', 'Isya'];
+    const DEFAULT_PRAYER_TIMES = { Subuh: '04:42', Zuhur: '12:04', Asar: '15:28', Magrib: '18:08', Isya: '19:22' };
+
+    const DAILY_INSPIRATIONS = {
+      ayahs: [
+        { ar: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا', tr: 'Maka sesungguhnya bersama kesulitan ada kemudahan.', ref: 'QS. Al-Insyirah: 5' },
+        { ar: 'وَاذْكُرْ رَبَّكَ كَثِيرًا وَسَبِّحْ بِالْعَشِيِّ وَالْإِبْكَارِ', tr: 'Dan sebutlah nama Tuhanmu sebanyak-banyaknya serta bertasbihlah pada waktu petang dan pagi hari.', ref: 'QS. Ali \'Imran: 41' },
+        { ar: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', tr: 'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.', ref: 'QS. Ar-Ra\'d: 28' },
+      ],
+      hadiths: [
+        { text: '"Amalan yang paling dicintai oleh Allah adalah amalan yang kontinu (istiqamah) meskipun sedikit."', ref: 'HR. Bukhari & Muslim' },
+        { text: '"Sebaik-baik kalian adalah yang mempelajari Al-Qur\'an dan mengajarkannya."', ref: 'HR. Bukhari' },
+        { text: '"Barangsiapa menempuh suatu jalan untuk mencari ilmu, maka Allah mudahkan baginya jalan menuju surga."', ref: 'HR. Muslim' },
+      ],
+      quotes: [
+        'Langkah kecil yang konsisten menuju Allah jauh lebih baik daripada langkah besar yang terhenti.',
+        'Jangan remehkan kebaikan sekecil apa pun, mungkin itu menjadi sebab turunnya rahmat Allah.',
+        'Istiqamah bukan berarti tidak pernah lelah, tetapi selalu kembali bangkit untuk Allah.',
+      ]
+    };
+
+    const DZIKR_DATA = [
+      { cat: 'Tasbih & Istighfar', title: 'Subhanallah', ar: 'سُبْحَانَ اللَّهِ', latin: 'Subhanallah', tr: 'Maha Suci Allah', target: 33 },
+      { cat: 'Tasbih & Istighfar', title: 'Alhamdulillah', ar: 'الْحَمْدُ لِلَّهِ', latin: 'Alhamdulillah', tr: 'Segala puji bagi Allah', target: 33 },
+      { cat: 'Tasbih & Istighfar', title: 'Allahu Akbar', ar: 'اللَّهُ أَكْبَرُ', latin: 'Allahu Akbar', tr: 'Allah Maha Besar', target: 33 },
+      { cat: 'Tasbih & Istighfar', title: 'Istighfar', ar: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', latin: 'Astaghfirullahal \'azhim', tr: 'Aku memohon ampun kepada Allah Yang Maha Agung', target: 100 },
+      { cat: 'Dzikir Pagi', title: 'Sayyidul Istighfar', ar: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ', latin: 'Allahumma anta rabbi la ilaha illa anta...', tr: 'Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau...', target: 1 },
+      { cat: 'Dzikir Petang', title: 'Perlindungan Petang', ar: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ', latin: 'Amsayna wa amsal mulku lillah', tr: 'Kami memasuki waktu petang dan segala kekuasaan milik Allah', target: 1 },
+      { cat: 'Selawat', title: 'Selawat Nabi', ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', latin: 'Allahumma sholli \'ala Muhammad', tr: 'Ya Allah, limpahkanlah selawat kepada Nabi Muhammad', target: 100 },
+      { cat: 'Doa Harian', title: 'Doa Ilmu Bermanfaat', ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا', latin: 'Allahumma inni as-aluka \'ilman nafi\'a', tr: 'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat', target: 1 },
+    ];
+
+    const ROUTINE_DATA = [
+      { period: 'Sebelum Subuh', tag: 'morning', items: ['Bangun tidur & doa', 'Salat sunnah sebelum Subuh (Qabliyah)', 'Persiapan salat Subuh'] },
+      { period: 'Setelah Subuh', tag: 'morning', items: ['Dzikir setelah salat', 'Dzikir pagi', 'Membaca / menghafal Al-Qur\'an'] },
+      { period: 'Pagi', tag: 'morning', items: ['Salat Dhuha', 'Belajar / membaca buku Islami', 'Aktivitas produktif'] },
+      { period: 'Zuhur', tag: 'all', items: ['Salat sunnah rawatib', 'Salat Zuhur', 'Dzikir setelah salat & baca Qur\'an'] },
+      { period: 'Asar', tag: 'evening', items: ['Salat Asar', 'Dzikir setelah salat', 'Dzikir petang pada waktunya'] },
+      { period: 'Magrib', tag: 'evening', items: ['Salat Magrib', 'Dzikir setelah salat', 'Belajar agama / tadabbur'] },
+      { period: 'Isya', tag: 'evening', items: ['Salat Isya', 'Murajaah hafalan', 'Evaluasi harian'] },
+      { period: 'Sebelum Tidur', tag: 'evening', items: ['Muhasabah diri', 'Doa sebelum tidur', 'Persiapan esok hari'] },
+    ];
+
+    const SUNNAH_LIST = [
+      'Salat Rawatib', 'Salat Dhuha', 'Salat Tahajud', 'Salat Witir', 'Puasa Sunnah',
+      'Sedekah', 'Membaca Al-Qur\'an', 'Bersiwak', 'Menjaga Wudu', 'Silaturahmi', 'Doa Harian'
+    ];
+
+    const SPECIAL_DAYS_DEFAULT = [
+      { name: 'Ramadan', hijri: '1 Ramadan', desc: 'Bulan penuh berkah, puasa wajib, dan turunnya Al-Qur\'an.', deeds: 'Puasa, tarawih, tadarus, sedekah.' },
+      { name: 'Idulfitri', hijri: '1 Syawal', desc: 'Hari kemenangan umat Islam setelah berpuasa.', deeds: 'Salat Id, takbiran, silaturahmi.' },
+      { name: 'Iduladha', hijri: '10 Zulhijah', desc: 'Hari raya kurban.', deeds: 'Salat Id, berkurban, takbir tasyrik.' },
+      { name: '1 Muharam', hijri: '1 Muharam', desc: 'Tahun Baru Hijriah.', deeds: 'Muhasabah diri dan niat kebaikan.' },
+      { name: '10 Muharam (Asyura)', hijri: '10 Muharam', desc: 'Hari bersejarah penyelamatan Nabi Musa AS.', deeds: 'Puasa sunnah Asyura & Tasua.' },
+      { name: 'Maulid Nabi', hijri: '12 Rabiulawal', desc: 'Peringatan kelahiran Rasulullah SAW.', deeds: 'Memperbanyak selawat & mempelajari sirah.' },
+      { name: 'Isra Mikraj', hijri: '27 Rajab', desc: 'Perjalanan agung Rasulullah dan perintah salat.', deeds: 'Merenungi dan memperbaiki salat.' },
+      { name: 'Ayyamul Bidh', hijri: '13-15 tiap bulan', desc: 'Tiga hari pertengahan bulan Hijriah.', deeds: 'Puasa sunnah 3 hari.' },
+      { name: 'Hari Arafah', hijri: '9 Zulhijah', desc: 'Hari puncak ibadah haji.', deeds: 'Puasa Arafah, memperbanyak doa & dzikir.' },
+      { name: 'Hari Tasyrik', hijri: '11-13 Zulhijah', desc: 'Hari makan, minum, dan mengingat Allah.', deeds: 'Takbir, dzikir, berbagi daging kurban.' },
+    ];
+
+    const REFLECTION_QUESTIONS = [
+      'Apa hal baik yang saya lakukan hari ini?',
+      'Ibadah apa yang paling saya syukuri?',
+      'Apa kesalahan yang ingin saya perbaiki?',
+      'Apa pelajaran yang saya dapatkan?',
+      'Apa yang membuat saya lebih dekat kepada Allah?',
+      'Apa yang ingin saya tingkatkan besok?',
+    ];
+
+    function defaultState() {
+      return {
+        profile: { name: 'Sahabat Fajrah', city: 'Kota Agung, Lampung', theme: 'sage', fontSize: 'normal' },
+        prayerTimes: { ...DEFAULT_PRAYER_TIMES },
+        daily: {},
+        prayers: {},
+        quranTracker: { targetPerDay: 2, logs: [] },
+        digitalQuran: { lastRead: null, bookmarks: [] },
+        memorization: [],
+        dzikr: {}, // keyed by date -> { total, counts: {} }
+        routine: {}, // keyed by date -> { key: bool }
+        sunnah: {}, // keyed by date -> { name: bool }
+        habits: [], // [{ id, name, done: { date: bool } }]
+        reflections: {}, // date -> [ans1..6]
+        monthlyNotes: {}, // date -> string
+        gratitude: {}, // date -> { g1, g2, g3, blessing, prayer }
+        goals: [],
+        specialDays: SPECIAL_DAYS_DEFAULT.map((d, i) => ({ ...d, id: i + 1, gregorian: '' })),
+        study: [],
+        notes: [],
+      };
+    }
+
+    let state = loadState();
+    let activeTasbihIdx = 0;
+    let currentDzikrCat = 'Semua';
+    let allSurahs = [];
+    let currentSurahData = null;
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedMonthlyDate = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState(silent = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (!silent) showToast('Tersimpan otomatis');
+      } catch (e) {
+        showToast('Gagal menyimpan data');
+      }
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* =========================================
+       NAVIGATION & THEME
+    ========================================= */
+    function buildNavigation() {
+      const html = NAV_GROUPS.map(g => `
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-brown/80 font-semibold px-3 mb-1">${g.label}</div>
+          <div class="space-y-0.5">
+            ${g.items.map(it => `
+              <button class="nav-item" data-nav="${it.id}" onclick="navigate('${it.id}')">
+                <span>${it.icon}</span><span>${it.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('desktopNavList').innerHTML = html;
+      document.getElementById('mobileNavList').innerHTML = html;
+    }
+
+    function navigate(sectionId) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('sec-' + sectionId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.nav === sectionId));
+      document.querySelectorAll('[data-bnav]').forEach(b => {
+        b.style.color = b.dataset.bnav === sectionId ? 'var(--accent-dark)' : '';
+        b.style.fontWeight = b.dataset.bnav === sectionId ? '600' : '';
+      });
+      toggleDrawer(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (sectionId === 'dashboard') renderDashboard();
+      if (sectionId === 'prayer') renderPrayerTracker();
+      if (sectionId === 'quran-tracker') renderQuranTracker();
+      if (sectionId === 'digital-quran') initDigitalQuran();
+      if (sectionId === 'memorization') renderMemorization();
+      if (sectionId === 'dzikr') renderDzikr();
+      if (sectionId === 'routine') renderRoutine('all');
+      if (sectionId === 'sunnah') renderSunnah();
+      if (sectionId === 'habits') renderHabits();
+      if (sectionId === 'reflection') loadReflection();
+      if (sectionId === 'monthly') renderMonthlyCalendar();
+      if (sectionId === 'gratitude') loadGratitude();
+      if (sectionId === 'goals') renderGoals();
+      if (sectionId === 'special-days') renderSpecialDays();
+      if (sectionId === 'study') renderStudy();
+      if (sectionId === 'notes') renderNotes();
+      if (sectionId === 'stats') renderStats();
+      if (sectionId === 'settings') loadSettings();
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('mobileDrawer').classList.toggle('-translate-x-full', !open);
+      document.getElementById('drawerOverlay').classList.toggle('hidden', !open);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.profile.theme || 'sage');
+      document.documentElement.setAttribute('data-font', state.profile.fontSize || 'normal');
+    }
+
+    /* =========================================
+       LIVE CLOCK & DASHBOARD
+    ========================================= */
+    function updateClockAndDates() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID', { hour12: false });
+      document.getElementById('dashGregorianDate').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      try {
+        document.getElementById('dashHijriDate').textContent = new Intl.DateTimeFormat('id-ID-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now) + ' H';
+      } catch (e) {
+        document.getElementById('dashHijriDate').textContent = 'Kalender Hijriah';
+      }
+      // Next prayer countdown
+      const minsNow = now.getHours() * 60 + now.getMinutes();
+      let nextName = 'Subuh', nextDiff = 24 * 60;
+      for (const p of PRAYERS) {
+        const [h, m] = (state.prayerTimes[p] || DEFAULT_PRAYER_TIMES[p]).split(':').map(Number);
+        const pm = h * 60 + m;
+        if (pm > minsNow) { nextName = p; nextDiff = pm - minsNow; break; }
+      }
+      if (nextDiff === 24 * 60) {
+        const [h, m] = (state.prayerTimes.Subuh || '04:42').split(':').map(Number);
+        nextDiff = (24 * 60 - minsNow) + (h * 60 + m);
+      }
+      const dh = Math.floor(nextDiff / 60), dm = nextDiff % 60;
+      document.getElementById('nextPrayerName').textContent = `Menuju ${nextName}`;
+      document.getElementById('nextPrayerCountdown').textContent = `${dh}j ${dm}m lagi`;
+    }
+
+    function createRingSVG(pct, label, color = 'var(--accent)') {
+      const r = 24, c = 2 * Math.PI * r, off = c - (pct / 100) * c;
+      return `
+        <svg width="64" height="64" viewBox="0 0 64 64" class="mx-auto">
+          <circle cx="32" cy="32" r="${r}" stroke="#EFE9DF" stroke-width="6" fill="none"/>
+          <circle cx="32" cy="32" r="${r}" stroke="${color}" stroke-width="6" fill="none"
+            stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round"
+            transform="rotate(-90 32 32)" style="transition: stroke-dashoffset 0.5s ease;"/>
+          <text x="32" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="#48443F">${pct}%</text>
+        </svg>
+        ${label ? `<div class="text-xs font-medium mt-1 text-ink">${label}</div>` : ''}
+      `;
+    }
+
+    function renderDashboard() {
+      const t = todayKey();
+      document.getElementById('dashGreetingName').textContent = state.profile.name || 'Sahabat Fajrah';
+      document.getElementById('dashCityLabel').textContent = state.profile.city || 'Kota Agung, Lampung';
+
+      // Daily inspiration
+      const dayIdx = Math.floor(Date.now() / 86400000);
+      const ay = DAILY_INSPIRATIONS.ayahs[dayIdx % DAILY_INSPIRATIONS.ayahs.length];
+      document.getElementById('dailyAyahAr').textContent = ay.ar;
+      document.getElementById('dailyAyahTr').textContent = ay.tr;
+      document.getElementById('dailyAyahRef').textContent = ay.ref;
+      const hd = DAILY_INSPIRATIONS.hadiths[dayIdx % DAILY_INSPIRATIONS.hadiths.length];
+      document.getElementById('dailyHadithText').textContent = hd.text;
+      document.getElementById('dailyHadithRef').textContent = hd.ref;
+      document.getElementById('dailyQuoteText').textContent = DAILY_INSPIRATIONS.quotes[dayIdx % DAILY_INSPIRATIONS.quotes.length];
+
+      // Prayer strip
+      const todayP = state.prayers[t] || {};
+      document.getElementById('dashPrayerStrip').innerHTML = PRAYERS.map(p => `
+        <div class="card p-3 text-center">
+          <div class="text-[11px] text-ink-soft">${p}</div>
+          <div class="font-bold text-sm mt-0.5">${state.prayerTimes[p] || DEFAULT_PRAYER_TIMES[p]}</div>
+          <div class="text-[10px] mt-1 ${todayP[p]?.done ? 'text-sage-dark font-semibold' : 'text-ink-soft'}">${todayP[p]?.done ? '✓ Selesai' : 'Belum'}</div>
+        </div>
+      `).join('') + `
+        <div class="card p-3 text-center cursor-pointer" onclick="navigate('prayer')" style="background: var(--accent); color: #fff;">
+          <div class="text-[11px] opacity-90">Hari Ini</div>
+          <div class="font-bold text-sm mt-0.5">${PRAYERS.filter(p => todayP[p]?.done).length}/5</div>
+          <div class="text-[10px] mt-1 opacity-90">Kelola →</div>
+        </div>`;
+
+      // Progress cards
+      const prayerPct = Math.round((PRAYERS.filter(p => todayP[p]?.done).length / 5) * 100);
+      const qToday = state.quranTracker.logs.filter(l => l.date === t).reduce((s, l) => s + Number(l.pages || 0), 0);
+      const qPct = Math.min(100, Math.round((qToday / (state.quranTracker.targetPerDay || 2)) * 100));
+      const dTotal = state.dzikr[t]?.total || 0;
+      const dPct = Math.min(100, Math.round((dTotal / 100) * 100));
+      const hPct = state.habits.length ? Math.round((state.habits.filter(h => h.done?.[t]).length / state.habits.length) * 100) : 0;
+      const mTotal = state.memorization.reduce((s, m) => s + Number(m.target || 0), 0);
+      const mDone = state.memorization.reduce((s, m) => s + Number(m.done || 0), 0);
+      const mPct = mTotal ? Math.min(100, Math.round((mDone / mTotal) * 100)) : 0;
+      const gPct = state.gratitude[t]?.g1 ? 100 : 0;
+
+      document.getElementById('dashProgressCards').innerHTML = [
+        { lbl: 'Salat', pct: prayerPct, col: '#A8B5A0', nav: 'prayer' },
+        { lbl: 'Al-Qur\'an', pct: qPct, col: '#A68A75', nav: 'quran-tracker' },
+        { lbl: 'Dzikir', pct: dPct, col: '#D9A7A0', nav: 'dzikr' },
+        { lbl: 'Habits', pct: hPct, col: '#85967B', nav: 'habits' },
+        { lbl: 'Hafalan', pct: mPct, col: '#C4A48C', nav: 'memorization' },
+        { lbl: 'Syukur', pct: gPct, col: '#E8CFCB', nav: 'gratitude' },
+      ].map(c => `<div class="card p-3.5 text-center cursor-pointer hover:shadow-md" onclick="navigate('${c.nav}')">${createRingSVG(c.pct, c.lbl, c.col)}</div>`).join('');
+
+      renderWeeklyPrayerBars('dashWeeklyChart');
+    }
+
+    function renderWeeklyPrayerBars(elId) {
+      const container = document.getElementById(elId);
+      if (!container) return;
+      const bars = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const count = PRAYERS.filter(p => state.prayers[key]?.[p]?.done).length;
+        const pct = Math.round((count / 5) * 100);
+        const dayLbl = d.toLocaleDateString('id-ID', { weekday: 'short' });
+        bars.push(`
+          <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+            <span class="text-[10px] text-ink-soft">${count}/5</span>
+            <div class="w-full max-w-[36px] bg-cream rounded-t-lg overflow-hidden h-full flex items-end">
+              <div style="height:${Math.max(4, pct)}%; background: var(--accent);" class="w-full rounded-t-lg transition-all duration-500"></div>
+            </div>
+            <span class="text-[11px] font-medium">${dayLbl}</span>
+          </div>
+        `);
+      }
+      container.innerHTML = bars.join('');
+    }
+
+    /* =========================================
+       2. DAILY PLANNER
+    ========================================= */
+    function getDailyObj(date) {
+      if (!state.daily[date]) state.daily[date] = { priorities: ['', '', ''], goals: '', mood: '', energy: '', notes: '', reflection: '', achievement: '', schedule: [], todos: [] };
+      return state.daily[date];
+    }
+    function loadDailyPlanner() {
+      const pk = document.getElementById('dailyDatePicker');
+      if (!pk.value) pk.value = todayKey();
+      const d = getDailyObj(pk.value);
+      document.getElementById('dailyPrioritiesBox').innerHTML = [0, 1, 2].map(i => `
+        <input type="text" class="input-field text-sm" placeholder="Prioritas ${i + 1}..." value="${d.priorities[i] || ''}"
+          onchange="state.daily['${pk.value}'].priorities[${i}]=this.value; saveState();" />
+      `).join('');
+      document.getElementById('dailyGoals').value = d.goals || '';
+      document.getElementById('energySelect').value = d.energy || '';
+      document.getElementById('dailyNotes').value = d.notes || '';
+      document.getElementById('dailyReflection').value = d.reflection || '';
+      document.getElementById('dailyAchievement').value = d.achievement || '';
+      const moods = ['😊', '😌', '🙏', '😔', '💪'];
+      document.getElementById('moodSelector').innerHTML = moods.map(m => `
+        <button onclick="setMood('${m}')" class="w-9 h-9 rounded-xl border text-lg ${d.mood === m ? 'border-sage-dark bg-sage/20' : 'border-brown/20 bg-cream'}">${m}</button>
+      `).join('');
+      document.getElementById('dailyScheduleList').innerHTML = d.schedule.length ? d.schedule.map((s, i) => `
+        <div class="flex items-center gap-2 p-2.5 rounded-xl bg-cream">
+          <input type="checkbox" ${s.done ? 'checked' : ''} onchange="state.daily['${pk.value}'].schedule[${i}].done=this.checked; saveState(); loadDailyPlanner();" class="accent-[#85967B]" />
+          <span class="text-xs font-semibold text-brown w-12">${s.time || '--:--'}</span>
+          <span class="text-sm flex-1 ${s.done ? 'line-through text-ink-soft' : ''}">${s.text}</span>
+          <button onclick="state.daily['${pk.value}'].schedule.splice(${i},1); saveState(); loadDailyPlanner();" class="text-xs text-red-400">✕</button>
+        </div>
+      `).join('') : '<p class="text-xs text-ink-soft text-center py-3">Belum ada jadwal.</p>';
+      document.getElementById('dailyTodoList').innerHTML = d.todos.length ? d.todos.map((t, i) => `
+        <div class="flex items-center gap-2 p-2.5 rounded-xl bg-cream">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="state.daily['${pk.value}'].todos[${i}].done=this.checked; saveState(); loadDailyPlanner();" class="accent-[#85967B]" />
+          <span class="text-sm flex-1 ${t.done ? 'line-through text-ink-soft' : ''}">${t.text}</span>
+          <button onclick="state.daily['${pk.value}'].todos.splice(${i},1); saveState(); loadDailyPlanner();" class="text-xs text-red-400">✕</button>
+        </div>
+      `).join('') : '<p class="text-xs text-ink-soft text-center py-3">Belum ada tugas.</p>';
+    }
+    function saveDailyMeta() {
+      const date = document.getElementById('dailyDatePicker').value || todayKey();
+      const d = getDailyObj(date);
+      d.goals = document.getElementById('dailyGoals').value;
+      d.energy = document.getElementById('energySelect').value;
+      d.notes = document.getElementById('dailyNotes').value;
+      d.reflection = document.getElementById('dailyReflection').value;
+      d.achievement = document.getElementById('dailyAchievement').value;
+      saveState();
+    }
+    function setMood(m) {
+      const date = document.getElementById('dailyDatePicker').value || todayKey();
+      getDailyObj(date).mood = m; saveState(); loadDailyPlanner();
+    }
+    function addScheduleItem() {
+      const date = document.getElementById('dailyDatePicker').value || todayKey();
+      const text = document.getElementById('schedText').value.trim();
+      if (!text) return;
+      getDailyObj(date).schedule.push({ time: document.getElementById('schedTime').value, text, done: false });
+      document.getElementById('schedText').value = '';
+      saveState(); loadDailyPlanner();
+    }
+    function addTodoItem() {
+      const date = document.getElementById('dailyDatePicker').value || todayKey();
+      const text = document.getElementById('todoInput').value.trim();
+      if (!text) return;
+      getDailyObj(date).todos.push({ text, done: false });
+      document.getElementById('todoInput').value = '';
+      saveState(); loadDailyPlanner();
+    }
+
+    /* =========================================
+       3. PRAYER TRACKER
+    ========================================= */
+    function renderPrayerTracker() {
+      const pk = document.getElementById('prayerDatePicker');
+      if (!pk.value) pk.value = todayKey();
+      const date = pk.value;
+      if (!state.prayers[date]) state.prayers[date] = {};
+      const dayP = state.prayers[date];
+      const doneCount = PRAYERS.filter(p => dayP[p]?.done).length;
+      const pct = Math.round((doneCount / 5) * 100);
+      document.getElementById('prayerCircularStat').innerHTML = createRingSVG(pct, `${doneCount} dari 5 Salat`);
+      renderWeeklyPrayerBars('prayerWeeklyBars');
+      document.getElementById('prayerListContainer').innerHTML = PRAYERS.map(p => {
+        const item = dayP[p] || { done: false, note: '' };
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-2xl bg-cream border border-brown/10">
+            <div class="flex items-center gap-3 flex-1">
+              <button onclick="togglePrayer('${date}','${p}')" class="w-8 h-8 rounded-full flex items-center justify-center border-2 transition ${item.done ? 'text-white border-transparent' : 'border-brown/30 bg-white'}" style="${item.done ? 'background:var(--accent)' : ''}">
+                ${item.done ? '✓' : ''}
+              </button>
+              <div>
+                <div class="font-semibold text-sm">${p}</div>
+                <div class="text-xs text-ink-soft">${state.prayerTimes[p] || DEFAULT_PRAYER_TIMES[p]}</div>
+              </div>
+            </div>
+            <input type="text" class="input-field sm:w-64 text-xs" placeholder="Catatan opsional..." value="${item.note || ''}"
+              onchange="savePrayerNote('${date}','${p}',this.value)" />
+          </div>`;
+      }).join('');
+      document.getElementById('prayerTimesEditGrid').innerHTML = PRAYERS.map(p => `
+        <div><label class="text-xs text-ink-soft block mb-1">${p}</label><input type="time" id="pt_${p}" class="input-field text-xs" value="${state.prayerTimes[p] || DEFAULT_PRAYER_TIMES[p]}" /></div>
+      `).join('');
+    }
+    function togglePrayer(date, p) {
+      if (!state.prayers[date]) state.prayers[date] = {};
+      const cur = state.prayers[date][p] || { done: false, note: '' };
+      cur.done = !cur.done; state.prayers[date][p] = cur;
+      saveState(); renderPrayerTracker();
+    }
+    function savePrayerNote(date, p, val) {
+      if (!state.prayers[date]) state.prayers[date] = {};
+      const cur = state.prayers[date][p] || { done: false, note: '' };
+      cur.note = val; state.prayers[date][p] = cur; saveState();
+    }
+    function savePrayerTimesConfig() {
+      PRAYERS.forEach(p => { state.prayerTimes[p] = document.getElementById('pt_' + p).value || DEFAULT_PRAYER_TIMES[p]; });
+      saveState(); renderPrayerTracker();
+    }
+
+    /* =========================================
+       4. QUR'AN TRACKER
+    ========================================= */
+    function changeQuranTarget() {
+      const val = document.getElementById('qtTargetPreset').value;
+      const customEl = document.getElementById('qtCustomTarget');
+      if (val === 'custom') {
+        customEl.classList.remove('hidden');
+        if (customEl.value) state.quranTracker.targetPerDay = Math.max(1, Number(customEl.value));
+      } else {
+        customEl.classList.add('hidden');
+        state.quranTracker.targetPerDay = Number(val);
+      }
+      saveState(); renderQuranTracker();
+    }
+    function addQuranLog() {
+      const surah = document.getElementById('qtSurah').value.trim();
+      const ayah = Number(document.getElementById('qtAyah').value || 1);
+      const pages = Number(document.getElementById('qtPages').value || 0);
+      const tadabbur = document.getElementById('qtTadabbur').value.trim();
+      if (!surah || pages <= 0) { showToast('Isi nama surah & jumlah halaman'); return; }
+      state.quranTracker.logs.unshift({ date: todayKey(), surah, ayah, pages, tadabbur });
+      document.getElementById('qtSurah').value = '';
+      document.getElementById('qtAyah').value = '';
+      document.getElementById('qtPages').value = '';
+      document.getElementById('qtTadabbur').value = '';
+      saveState(); renderQuranTracker();
+    }
+    function renderQuranTracker() {
+      const total = state.quranTracker.logs.reduce((s, l) => s + Number(l.pages || 0), 0);
+      const khatamPct = Math.min(100, Math.round((total / 604) * 100));
+      document.getElementById('qtKhatamPct').textContent = `${khatamPct}% (${total}/604 hal)`;
+      document.getElementById('qtKhatamBar').style.width = khatamPct + '%';
+      const sumDays = (days) => {
+        const cut = new Date(); cut.setDate(cut.getDate() - days);
+        return state.quranTracker.logs.filter(l => new Date(l.date) >= cut).reduce((s, l) => s + Number(l.pages || 0), 0);
+      };
+      document.getElementById('qtStat7').textContent = sumDays(7) + ' h';
+      document.getElementById('qtStat30').textContent = sumDays(30) + ' h';
+      document.getElementById('qtStat365').textContent = sumDays(365) + ' h';
+      document.getElementById('qtHistoryList').innerHTML = state.quranTracker.logs.length ? state.quranTracker.logs.map((l, i) => `
+        <div class="p-3 rounded-xl bg-cream flex justify-between gap-2">
+          <div>
+            <div class="text-sm font-semibold">${l.surah} : ${l.ayah} <span class="text-xs font-normal text-brown">(${l.pages} halaman)</span></div>
+            <div class="text-[11px] text-ink-soft">${l.date}</div>
+            ${l.tadabbur ? `<p class="text-xs mt-1 italic">"${l.tadabbur}"</p>` : ''}
+          </div>
+          <button onclick="state.quranTracker.logs.splice(${i},1); saveState(); renderQuranTracker();" class="text-xs text-red-400 self-start">✕</button>
+        </div>
+      `).join('') : '<p class="text-xs text-ink-soft text-center py-6">Belum ada riwayat bacaan Al-Qur\'an.</p>';
+    }
+
+    /* =========================================
+       5. DIGITAL AL-QUR'AN (API)
+    ========================================= */
+    async function initDigitalQuran() {
+      updateLastReadBadge();
+      if (allSurahs.length) return;
+      const listEl = document.getElementById('dqSurahList');
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/surah');
+        if (!res.ok) throw new Error('Network error');
+        const json = await res.json();
+        allSurahs = json.data || [];
+        renderSurahList(allSurahs);
+      } catch (e) {
+        listEl.innerHTML = `<div class="p-4 text-center space-y-2"><p class="text-xs text-red-500">Gagal memuat API Al-Qur'an. Periksa koneksi internet Anda.</p><button onclick="initDigitalQuran()" class="btn-outline text-xs py-1 px-3">Coba Lagi</button></div>`;
+      }
+    }
+    function renderSurahList(items) {
+      document.getElementById('dqSurahList').innerHTML = items.map(s => `
+        <button onclick="loadSurah(${s.number})" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-cream text-left transition border border-transparent hover:border-brown/15">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-cream text-xs font-semibold flex items-center justify-center text-brown">${s.number}</span>
+            <div>
+              <div class="text-sm font-medium">${s.englishName}</div>
+              <div class="text-[10px] text-ink-soft">${s.numberOfAyahs} ayat • ${s.revelationType}</div>
+            </div>
+          </div>
+          <span class="font-arabic text-lg text-ink">${s.name}</span>
+        </button>
+      `).join('');
+    }
+    function filterSurahs() {
+      const q = document.getElementById('dqSearch').value.toLowerCase();
+      renderSurahList(allSurahs.filter(s => s.englishName.toLowerCase().includes(q) || String(s.number).includes(q)));
+    }
+    async function loadSurah(num) {
+      const box = document.getElementById('dqAyahContainer');
+      box.innerHTML = '<div class="text-center py-12 text-sm text-ink-soft">Memuat ayat & terjemahan...</div>';
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,id.indonesian,ar.alafasy`);
+        if (!res.ok) throw new Error('API Error');
+        const json = await res.json();
+        currentSurahData = {
+          number: num,
+          name: json.data[0].englishName,
+          arName: json.data[0].name,
+          ayahs: json.data[0].ayahs.map((a, i) => ({
+            numberInSurah: a.numberInSurah,
+            ar: a.text,
+            tr: json.data[1].ayahs[i]?.text || '',
+            audio: json.data[2].ayahs[i]?.audio || ''
+          }))
+        };
+        renderCurrentSurahAyahs();
+      } catch (e) {
+        box.innerHTML = `<div class="text-center py-10 space-y-2"><p class="text-xs text-red-500">Gagal memuat surah. Pastikan koneksi internet stabil.</p><button onclick="loadSurah(${num})" class="btn-outline text-xs py-1 px-3">Muat Ulang</button></div>`;
+      }
+    }
+    function renderCurrentSurahAyahs() {
+      if (!currentSurahData) return;
+      const showTr = document.getElementById('dqShowTrans').checked;
+      const fSize = document.getElementById('dqFontSize').value;
+      document.getElementById('dqAyahContainer').innerHTML = `
+        <div class="text-center pb-4 mb-4 border-b border-brown/15">
+          <h3 class="font-arabic text-3xl">${currentSurahData.arName}</h3>
+          <p class="font-serif-title font-bold text-lg">${currentSurahData.number}. ${currentSurahData.name}</p>
+        </div>
+        <div class="space-y-5">
+          ${currentSurahData.ayahs.map(a => `
+            <div class="pb-4 border-b border-brown/10">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-cream text-xs font-semibold text-brown">Ayat ${a.numberInSurah}</span>
+                <div class="flex items-center gap-2">
+                  ${a.audio ? `<audio controls preload="none" class="h-7 w-40"><source src="${a.audio}" type="audio/mpeg"></audio>` : ''}
+                  <button onclick="setLastRead(${currentSurahData.number},'${currentSurahData.name}',${a.numberInSurah})" class="text-[11px] px-2 py-1 rounded-lg bg-pink/30 hover:bg-pink/50" title="Tandai Last Read">🔖</button>
+                </div>
+              </div>
+              <p class="font-arabic text-right text-ink dq-ar-text" style="font-size:${fSize}px">${a.ar}</p>
+              ${showTr ? `<p class="text-xs sm:text-sm text-ink-soft mt-2 leading-relaxed">${a.tr}</p>` : ''}
+            </div>
+          `).join('')}
+        </div>`;
+    }
+    function updateArabicFontSize() {
+      const val = document.getElementById('dqFontSize').value;
+      document.querySelectorAll('.dq-ar-text').forEach(el => el.style.fontSize = val + 'px');
+    }
+    function setLastRead(num, name, ayah) {
+      state.digitalQuran.lastRead = { num, name, ayah };
+      saveState(); updateLastReadBadge(); showToast(`Last Read: ${name} ayat ${ayah}`);
+    }
+    function updateLastReadBadge() {
+      const lr = state.digitalQuran.lastRead;
+      document.getElementById('dqLastReadBadge').textContent = lr ? `Last Read: ${lr.name} (${lr.ayah})` : 'Belum ada Last Read';
+    }
+    function openLastReadSurah() {
+      if (state.digitalQuran.lastRead) loadSurah(state.digitalQuran.lastRead.num);
+    }
+
+    /* =========================================
+       6. MEMORIZATION
+    ========================================= */
+    function addMemorization() {
+      const surah = document.getElementById('memSurah').value.trim();
+      const target = Number(document.getElementById('memTarget').value || 0);
+      const done = Number(document.getElementById('memDone').value || 0);
+      if (!surah || target <= 0) { showToast('Isi nama surah & target ayat'); return; }
+      state.memorization.unshift({
+        surah, num: document.getElementById('memNumber').value, target, done,
+        status: document.getElementById('memStatus').value,
+        start: document.getElementById('memStart').value,
+        murajaah: document.getElementById('memMurajaah').value,
+        note: document.getElementById('memNote').value.trim()
+      });
+      saveState(); renderMemorization();
+      document.getElementById('memSurah').value = '';
+      document.getElementById('memNote').value = '';
+    }
+    function renderMemorization() {
+      document.getElementById('memTotalSurah').textContent = state.memorization.length;
+      const totT = state.memorization.reduce((s, m) => s + Number(m.target || 0), 0);
+      const totD = state.memorization.reduce((s, m) => s + Number(m.done || 0), 0);
+      document.getElementById('memTotalAyah').textContent = totD;
+      document.getElementById('memAvgPct').textContent = (totT ? Math.round((totD / totT) * 100) : 0) + '%';
+      document.getElementById('memList').innerHTML = state.memorization.length ? state.memorization.map((m, i) => {
+        const pct = Math.min(100, Math.round((m.done / m.target) * 100));
+        return `
+          <div class="card p-4 space-y-2">
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="font-semibold text-sm">${m.num ? m.num + '. ' : ''}${m.surah} <span class="text-[11px] px-2 py-0.5 rounded-full bg-cream text-brown ml-1">${m.status}</span></h4>
+                <p class="text-xs text-ink-soft">${m.done}/${m.target} ayat (${pct}%)${m.murajaah ? ' • Murajaah: ' + m.murajaah : ''}</p>
+              </div>
+              <button onclick="state.memorization.splice(${i},1); saveState(); renderMemorization();" class="text-xs text-red-400">✕</button>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            ${m.note ? `<p class="text-xs text-ink-soft italic">"${m.note}"</p>` : ''}
+          </div>`;
+      }).join('') : '<p class="text-xs text-ink-soft text-center py-6">Belum ada target hafalan.</p>';
+    }
+
+    /* =========================================
+       7. DAILY DZIKR & TASBIH
+    ========================================= */
+    function renderDzikr() {
+      const cats = ['Semua', ...new Set(DZIKR_DATA.map(d => d.cat))];
+      document.getElementById('dzikrCategoryTabs').innerHTML = cats.map(c => `
+        <button onclick="currentDzikrCat='${c}'; renderDzikr();" class="text-xs px-3 py-1 rounded-full border ${currentDzikrCat === c ? 'text-white border-transparent' : 'border-brown/20 bg-cream'}" style="${currentDzikrCat === c ? 'background:var(--accent)' : ''}">${c}</button>
+      `).join('');
+      const active = DZIKR_DATA[activeTasbihIdx];
+      document.getElementById('tasbihActiveTitle').textContent = active.title;
+      document.getElementById('tasbihActiveAr').textContent = active.ar;
+      document.getElementById('tasbihTarget').textContent = active.target;
+      const t = todayKey();
+      const dzDay = state.dzikr[t] || { total: 0, counts: {} };
+      document.getElementById('tasbihCount').textContent = dzDay.counts[active.title] || 0;
+      document.getElementById('dzikrTodayTotal').textContent = dzDay.total || 0;
+
+      const filtered = currentDzikrCat === 'Semua' ? DZIKR_DATA : DZIKR_DATA.filter(d => d.cat === currentDzikrCat);
+      document.getElementById('dzikrItemsList').innerHTML = filtered.map(d => {
+        const idx = DZIKR_DATA.indexOf(d);
+        const cnt = dzDay.counts[d.title] || 0;
+        const pct = Math.min(100, Math.round((cnt / d.target) * 100));
+        return `
+          <div onclick="activeTasbihIdx=${idx}; renderDzikr();" class="p-3.5 rounded-2xl bg-cream border cursor-pointer transition ${activeTasbihIdx === idx ? 'border-sage-dark bg-white shadow-sm' : 'border-brown/10'}">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-semibold text-brown">${d.title}</span>
+              <span class="text-xs">${cnt}/${d.target}</span>
+            </div>
+            <p class="font-arabic text-xl text-right">${d.ar}</p>
+            <p class="text-[11px] text-ink-soft italic">${d.latin}</p>
+            <p class="text-xs text-ink-soft">${d.tr}</p>
+            <div class="progress-track mt-2" style="height:6px"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('');
+    }
+    function incrementTasbih() {
+      const t = todayKey();
+      if (!state.dzikr[t]) state.dzikr[t] = { total: 0, counts: {} };
+      const title = DZIKR_DATA[activeTasbihIdx].title;
+      state.dzikr[t].counts[title] = (state.dzikr[t].counts[title] || 0) + 1;
+      state.dzikr[t].total = (state.dzikr[t].total || 0) + 1;
+      saveState(true); renderDzikr();
+    }
+    function resetTasbih() {
+      const t = todayKey();
+      if (!state.dzikr[t]) return;
+      state.dzikr[t].counts[DZIKR_DATA[activeTasbihIdx].title] = 0;
+      saveState(); renderDzikr();
+    }
+    function changeTasbihTarget() {
+      const cur = DZIKR_DATA[activeTasbihIdx].target;
+      DZIKR_DATA[activeTasbihIdx].target = cur === 33 ? 100 : 33;
+      renderDzikr();
+    }
+
+    /* =========================================
+       8. ROUTINE & 9. SUNNAH
+    ========================================= */
+    function filterRoutine(tag) { renderRoutine(tag); }
+    function renderRoutine(tag = 'all') {
+      const t = todayKey();
+      if (!state.routine[t]) state.routine[t] = {};
+      const data = tag === 'all' ? ROUTINE_DATA : ROUTINE_DATA.filter(r => r.tag === tag);
+      document.getElementById('routineContainer').innerHTML = data.map(r => `
+        <div class="card p-5 space-y-2.5">
+          <h3 class="font-semibold text-base text-brown-dark">${r.period}</h3>
+          ${r.items.map((it, idx) => {
+            const k = `${r.period}_${idx}`;
+            const done = !!state.routine[t][k];
+            return `
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-cream cursor-pointer">
+                <input type="checkbox" ${done ? 'checked' : ''} onchange="state.routine['${t}']['${k}']=this.checked; saveState();" class="accent-[#85967B] w-4 h-4" />
+                <span class="text-sm ${done ? 'line-through text-ink-soft' : ''}">${it}</span>
+              </label>`;
+          }).join('')}
+        </div>`).join('');
+    }
+    function renderSunnah() {
+      const t = todayKey();
+      if (!state.sunnah[t]) state.sunnah[t] = {};
+      const done = SUNNAH_LIST.filter(s => state.sunnah[t][s]).length;
+      const pct = Math.round((done / SUNNAH_LIST.length) * 100);
+      document.getElementById('sunnahTodayPct').textContent = `${pct}% (${done}/${SUNNAH_LIST.length})`;
+      document.getElementById('sunnahTodayBar').style.width = pct + '%';
+      document.getElementById('sunnahGrid').innerHTML = SUNNAH_LIST.map(s => {
+        const ck = !!state.sunnah[t][s];
+        return `
+          <label class="card p-4 flex items-center gap-3 cursor-pointer hover:shadow-md">
+            <input type="checkbox" ${ck ? 'checked' : ''} onchange="state.sunnah['${t}']['${s}']=this.checked; saveState(); renderSunnah();" class="accent-[#85967B] w-4 h-4" />
+            <span class="text-sm font-medium ${ck ? 'line-through text-ink-soft' : ''}">${s}</span>
+          </label>`;
+      }).join('');
+    }
+
+    /* =========================================
+       10. HABIT TRACKER 365
+    ========================================= */
+    function addHabit() {
+      const name = document.getElementById('habitInput').value.trim();
+      if (!name) return;
+      state.habits.push({ id: Date.now(), name, done: {} });
+      document.getElementById('habitInput').value = '';
+      saveState(); renderHabits();
+    }
+    function toggleHabit(idx) {
+      const t = todayKey();
+      state.habits[idx].done[t] = !state.habits[idx].done[t];
+      saveState(); renderHabits();
+    }
+    function renderHabits() {
+      const t = todayKey();
+      document.getElementById('habitsContainer').innerHTML = state.habits.length ? state.habits.map((h, i) => {
+        const cells = [];
+        let streak = 0, counting = true;
+        for (let d = 0; d < 28; d++) {
+          const dt = new Date(); dt.setDate(dt.getDate() - d);
+          const k = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+          const ok = !!h.done[k];
+          if (counting && ok) streak++; else if (d > 0) counting = false;
+          cells.unshift(`<span class="heat-cell ${ok ? 'done' : ''}" title="${k}"></span>`);
+        }
+        return `
+          <div class="card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${h.done[t] ? 'checked' : ''} onchange="toggleHabit(${i})" class="accent-[#85967B] w-4 h-4" />
+                <span class="font-semibold text-sm">${h.name}</span>
+              </label>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-cream text-brown">🔥 ${streak} hari</span>
+              <button onclick="state.habits.splice(${i},1); saveState(); renderHabits();" class="text-xs text-red-400">✕</button>
+            </div>
+            <div class="flex gap-1 flex-wrap">${cells.join('')}</div>
+          </div>`;
+      }).join('') : '<div class="card p-8 text-center text-xs text-ink-soft">Belum ada kebiasaan yang ditambahkan.</div>';
+    }
+
+    /* =========================================
+       11. REFLECTION & 12. MONTHLY
+    ========================================= */
+    function loadReflection() {
+      const pk = document.getElementById('reflDatePicker');
+      if (!pk.value) pk.value = todayKey();
+      const ans = state.reflections[pk.value] || [];
+      document.getElementById('reflectionForm').innerHTML = REFLECTION_QUESTIONS.map((q, i) => `
+        <div>
+          <label class="text-xs font-medium text-brown block mb-1">${i + 1}. ${q}</label>
+          <textarea rows="2" class="input-field text-sm" onchange="saveReflectionAns('${pk.value}',${i},this.value)">${ans[i] || ''}</textarea>
+        </div>
+      `).join('');
+    }
+    function saveReflectionAns(date, idx, val) {
+      if (!state.reflections[date]) state.reflections[date] = [];
+      state.reflections[date][idx] = val; saveState();
+    }
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderMonthlyCalendar();
+    }
+    function renderMonthlyCalendar() {
+      const monthName = new Date(calYear, calMonth, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      document.getElementById('monthlyTitle').textContent = monthName;
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      let html = Array(firstDay).fill('<div></div>').join('');
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasNote = !!state.monthlyNotes[key];
+        html += `<button onclick="openMonthlyDate('${key}')" class="p-2.5 rounded-xl text-sm border transition ${hasNote ? 'bg-pink/30 border-pink-dark font-semibold' : 'bg-cream border-transparent hover:border-brown/20'}">${d}${hasNote ? '<div class="w-1.5 h-1.5 rounded-full bg-brown mx-auto mt-0.5"></div>' : ''}</button>`;
+      }
+      document.getElementById('monthlyGrid').innerHTML = html;
+    }
+    function openMonthlyDate(key) {
+      selectedMonthlyDate = key;
+      document.getElementById('monthlySelectedDateLabel').textContent = key;
+      document.getElementById('monthlyDateNote').value = state.monthlyNotes[key] || '';
+      document.getElementById('monthlyDayEditor').classList.remove('hidden');
+    }
+    function saveMonthlyDateNote() {
+      if (!selectedMonthlyDate) return;
+      state.monthlyNotes[selectedMonthlyDate] = document.getElementById('monthlyDateNote').value;
+      saveState(); renderMonthlyCalendar();
+    }
+
+    /* =========================================
+       13. GRATITUDE, 14. GOALS, 15. SPECIAL, 16. STUDY, 17. NOTES
+    ========================================= */
+    function loadGratitude() {
+      const pk = document.getElementById('gratDatePicker');
+      if (!pk.value) pk.value = todayKey();
+      const g = state.gratitude[pk.value] || {};
+      document.getElementById('grat1').value = g.g1 || '';
+      document.getElementById('grat2').value = g.g2 || '';
+      document.getElementById('grat3').value = g.g3 || '';
+      document.getElementById('gratBlessing').value = g.blessing || '';
+      document.getElementById('gratPrayer').value = g.prayer || '';
+      const start = new Date(new Date().getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((new Date() - start) / 86400000);
+      const filled = Object.values(state.gratitude).filter(x => x.g1 || x.g2 || x.g3).length;
+      document.getElementById('gratDayNum').textContent = dayOfYear;
+      document.getElementById('gratFilledCount').textContent = filled;
+      document.getElementById('gratProgressBar').style.width = Math.min(100, Math.round((filled / 365) * 100)) + '%';
+    }
+    function saveGratitude() {
+      const date = document.getElementById('gratDatePicker').value || todayKey();
+      state.gratitude[date] = {
+        g1: document.getElementById('grat1').value,
+        g2: document.getElementById('grat2').value,
+        g3: document.getElementById('grat3').value,
+        blessing: document.getElementById('gratBlessing').value,
+        prayer: document.getElementById('gratPrayer').value,
+      };
+      saveState(); loadGratitude();
+    }
+
+    function addGoal() {
+      const title = document.getElementById('goalTitle').value.trim();
+      if (!title) return;
+      state.goals.unshift({ title, cat: document.getElementById('goalCat').value, deadline: document.getElementById('goalDeadline').value, desc: document.getElementById('goalDesc').value, progress: 0 });
+      document.getElementById('goalTitle').value = '';
+      document.getElementById('goalDesc').value = '';
+      saveState(); renderGoals();
+    }
+    function renderGoals() {
+      document.getElementById('goalsList').innerHTML = state.goals.length ? state.goals.map((g, i) => `
+        <div class="card p-4 space-y-2">
+          <div class="flex justify-between">
+            <div><span class="text-[10px] uppercase tracking-wider text-brown font-semibold">${g.cat}</span><h4 class="font-semibold text-sm">${g.title}</h4></div>
+            <button onclick="state.goals.splice(${i},1); saveState(); renderGoals();" class="text-xs text-red-400">✕</button>
+          </div>
+          ${g.desc ? `<p class="text-xs text-ink-soft">${g.desc}</p>` : ''}
+          <div class="flex items-center gap-2">
+            <input type="range" min="0" max="100" value="${g.progress}" class="flex-1 accent-[#85967B]"
+              oninput="state.goals[${i}].progress=Number(this.value); this.nextElementSibling.textContent=this.value+'%'; saveState(true);" />
+            <span class="text-xs font-semibold w-9 text-right">${g.progress}%</span>
+          </div>
+        </div>`).join('') : '<p class="text-xs text-ink-soft">Belum ada target Islami.</p>';
+    }
+
+    function renderSpecialDays() {
+      document.getElementById('specialDaysList').innerHTML = state.specialDays.map((d, i) => `
+        <div class="card p-4 space-y-2">
+          <div class="flex justify-between items-center"><h4 class="font-semibold text-sm">${d.name}</h4><span class="text-[11px] px-2 py-0.5 rounded-full bg-cream text-brown">${d.hijri}</span></div>
+          <p class="text-xs text-ink-soft">${d.desc}</p>
+          <p class="text-xs"><strong>Amalan:</strong> ${d.deeds}</p>
+          <input type="date" class="input-field text-xs" value="${d.gregorian || ''}" onchange="state.specialDays[${i}].gregorian=this.value; saveState();" title="Sesuaikan tanggal Masehi" />
+        </div>`).join('');
+    }
+
+    function addStudyItem() {
+      const topic = document.getElementById('studyTopic').value.trim();
+      if (!topic) return;
+      state.study.unshift({ cat: document.getElementById('studyCat').value, topic, duration: document.getElementById('studyDuration').value, done: false });
+      document.getElementById('studyTopic').value = '';
+      saveState(); renderStudy();
+    }
+    function renderStudy() {
+      document.getElementById('studyList').innerHTML = state.study.length ? state.study.map((s, i) => `
+        <div class="card p-3.5 flex items-center gap-3">
+          <input type="checkbox" ${s.done ? 'checked' : ''} onchange="state.study[${i}].done=this.checked; saveState(); renderStudy();" class="accent-[#85967B]" />
+          <div class="flex-1"><div class="text-sm font-medium ${s.done ? 'line-through text-ink-soft' : ''}">${s.topic}</div><div class="text-[11px] text-brown">${s.cat}${s.duration ? ' • ' + s.duration : ''}</div></div>
+          <button onclick="state.study.splice(${i},1); saveState(); renderStudy();" class="text-xs text-red-400">✕</button>
+        </div>`).join('') : '<p class="text-xs text-ink-soft text-center py-4">Belum ada jadwal belajar.</p>';
+    }
+
+    function addNote() {
+      const title = document.getElementById('noteTitle').value.trim();
+      const content = document.getElementById('noteContent').value.trim();
+      if (!title && !content) return;
+      state.notes.unshift({ date: todayKey(), cat: document.getElementById('noteCat').value, title: title || 'Catatan', content });
+      document.getElementById('noteTitle').value = '';
+      document.getElementById('noteContent').value = '';
+      saveState(); renderNotes();
+    }
+    function renderNotes() {
+      const q = (document.getElementById('noteSearch')?.value || '').toLowerCase();
+      const list = state.notes.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q) || n.cat.toLowerCase().includes(q));
+      document.getElementById('notesList').innerHTML = list.length ? list.map((n, i) => `
+        <div class="card p-4 space-y-1.5">
+          <div class="flex justify-between"><span class="text-[10px] uppercase text-brown font-semibold">${n.cat} • ${n.date}</span><button onclick="state.notes.splice(${i},1); saveState(); renderNotes();" class="text-xs text-red-400">✕</button></div>
+          <h4 class="font-semibold text-sm">${n.title}</h4>
+          <p class="text-xs text-ink-soft whitespace-pre-line">${n.content}</p>
+        </div>`).join('') : '<p class="text-xs text-ink-soft">Belum ada catatan.</p>';
+    }
+
+    /* =========================================
+       18. STATISTICS & 19. SETTINGS
+    ========================================= */
+    function renderStats() {
+      const totalPrayersLogged = Object.values(state.prayers).reduce((s, d) => s + PRAYERS.filter(p => d[p]?.done).length, 0);
+      const prayerDays = Object.keys(state.prayers).length || 1;
+      const prayerPct = Math.min(100, Math.round((totalPrayersLogged / (prayerDays * 5)) * 100));
+      const qPages = state.quranTracker.logs.reduce((s, l) => s + Number(l.pages || 0), 0);
+      const dzTotal = Object.values(state.dzikr).reduce((s, d) => s + Number(d.total || 0), 0);
+      const gratCount = Object.values(state.gratitude).filter(g => g.g1 || g.g2 || g.g3).length;
+
+      document.getElementById('statsSummaryGrid').innerHTML = [
+        { k: 'Salat Tercatat', v: totalPrayersLogged },
+        { k: 'Halaman Al-Qur\'an', v: qPages },
+        { k: 'Total Dzikir', v: dzTotal },
+        { k: 'Jurnal Syukur', v: gratCount },
+      ].map(s => `<div class="card p-4 text-center"><div class="text-2xl font-bold font-serif-title">${s.v}</div><div class="text-xs text-ink-soft mt-1">${s.k}</div></div>`).join('');
+
+      document.getElementById('statsOverallPrayerRing').innerHTML = createRingSVG(prayerPct, `${totalPrayersLogged} Salat`);
+      const qPct = Math.min(100, Math.round((qPages / 604) * 100));
+      const gPct = Math.min(100, Math.round((gratCount / 365) * 100));
+      const goalPct = state.goals.length ? Math.round(state.goals.reduce((s, g) => s + g.progress, 0) / state.goals.length) : 0;
+      document.getElementById('statsBarsContainer').innerHTML = [
+        { l: 'Konsistensi Salat', p: prayerPct },
+        { l: 'Progres Khatam Al-Qur\'an', p: qPct },
+        { l: 'Jurnal Syukur (365 Hari)', p: gPct },
+        { l: 'Rata-rata Target Islami', p: goalPct },
+      ].map(b => `<div><div class="flex justify-between text-xs mb-1"><span>${b.l}</span><strong>${b.p}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${b.p}%"></div></div></div>`).join('');
+    }
+
+    function loadSettings() {
+      document.getElementById('setUserName').value = state.profile.name || '';
+      document.getElementById('setUserCity').value = state.profile.city || '';
+      document.getElementById('setTheme').value = state.profile.theme || 'sage';
+      document.getElementById('setFontSize').value = state.profile.fontSize || 'normal';
+    }
+    function saveSettings() {
+      state.profile.name = document.getElementById('setUserName').value.trim() || 'Sahabat Fajrah';
+      state.profile.city = document.getElementById('setUserCity').value.trim() || 'Kota Agung, Lampung';
+      state.profile.theme = document.getElementById('setTheme').value;
+      state.profile.fontSize = document.getElementById('setFontSize').value;
+      applyTheme(); saveState(); showToast('Pengaturan disimpan');
+    }
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `fajrah-planner-backup-${todayKey()}.json`;
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          state = { ...defaultState(), ...JSON.parse(ev.target.result) };
+          applyTheme(); saveState(); renderDashboard(); showToast('Data berhasil diimpor');
+        } catch (err) { showToast('File JSON tidak valid'); }
+      };
+      reader.readAsText(file);
+    }
+    function openResetModal() { document.getElementById('resetModal').classList.remove('hidden'); document.getElementById('resetModal').classList.add('flex'); }
+    function closeResetModal() { document.getElementById('resetModal').classList.add('hidden'); document.getElementById('resetModal').classList.remove('flex'); }
+    function confirmResetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState(); applyTheme(); closeResetModal(); renderDashboard(); showToast('Semua data telah direset');
+    }
+
+    /* =========================================
+       INIT
+    ========================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      buildNavigation();
+      document.getElementById('dailyDatePicker').value = todayKey();
+      document.getElementById('prayerDatePicker').value = todayKey();
+      document.getElementById('reflDatePicker').value = todayKey();
+      document.getElementById('gratDatePicker').value = todayKey();
+      updateClockAndDates();
+      setInterval(updateClockAndDates, 1000);
+      loadDailyPlanner();
+      navigate('dashboard');
+    });
+  </script>
+</body>
+</html>
